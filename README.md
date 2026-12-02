@@ -6,6 +6,8 @@
 
 Choose an uncompressed `.mbox` export, optionally enter your own email addresses (including aliases), and select **Analyze locally**. A fictional sample is available without importing a file. Standard mboxo and mboxrd exports are supported; Content-Length-based mboxcl, ZIP, PST, and live IMAP connections are not.
 
+The page includes export instructions for Gmail, Apple Mail, Thunderbird, and Outlook. Extensionless mbox files such as `mbox`, `INBOX`, and `Sent` can also be selected or dropped into the importer. The dark interface uses static ASCII artwork and CSS dithering; it loads no remote fonts or images.
+
 The app runs entirely in the browser:
 
 - No mailbox uploads, live DNS queries, analytics, accounts, or backend API.

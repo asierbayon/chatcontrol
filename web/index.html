@@ -14,27 +14,76 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="brand" href="./" aria-label="ChatControl home"><span class="brand-mark" aria-hidden="true">c</span>chatcontrol<span class="brand-label">EXPOSURE</span></a>
-  <nav aria-label="Main"><a href="#how-it-works">How it works</a><a href="#privacy">Privacy</a><a href="https://github.com/asierbayon/chatcontrol" target="_blank" rel="noopener noreferrer">Source code</a></nav>
+  <a class="brand" href="./" aria-label="ChatControl home"><span class="brand-mark" aria-hidden="true">[c]</span>chatcontrol<span class="brand-label">/ EXPOSURE</span></a>
+  <nav aria-label="Main"><a href="#export-guide">Get an mbox</a><a href="#privacy">Privacy</a><a href="https://github.com/asierbayon/chatcontrol" target="_blank" rel="noopener noreferrer">Source code</a></nav>
 </header>
 <main id="main">
   <section class="intro" aria-labelledby="title">
-    <div class="eyebrow"><span aria-hidden="true">◈</span> A LITTLE CLARITY FOR YOUR INBOX</div>
-    <h1 id="title">Your email goes places.<br><span>Know where.</span></h1>
-    <p class="lead">Your inbox is only half the story. See which providers your contacts use, without uploading your email.</p>
-    <div class="assurances"><span>No uploads</span><span>No accounts</span><span>No saved email data</span></div>
+    <div class="intro-copy">
+      <div class="eyebrow">PRIVATE EMAIL. PUBLIC INFRASTRUCTURE.</div>
+      <h1 id="title">Your email<br>goes places.<br><span>Know where.</span></h1>
+      <p class="lead">Your inbox is only half the story. See which providers your contacts use, without uploading your email.</p>
+      <div class="hero-actions"><a class="button primary" href="#import-title">Analyze your mailbox</a><a class="quiet-link" href="#export-guide">First, get an mbox</a></div>
+    </div>
+    <div class="signal-art" aria-hidden="true">
+      <div class="art-heading"><span>[ YOUR NETWORK, IN PERSPECTIVE ]</span><span>+</span></div>
+      <pre class="ascii-globe">.
+                                               .
+
+
+       .
+                            +:+++:+++:+:+:+::::::.    .
+                        :+:+++:#++:+:+:+:+::::::::.:..
+                     ++++++++++++++++++:+:+:+:+::::::::..
+              .    +:+++++++:+++:+:+:+:+:+:+::::::::.:.:...
+                 :+++++++++++++++++++:+:+:+:+:+::::::.:.:.....
+                :++++++++++#++:+++:+:+:+:+::::::::::.:.:...:..
+              ++++++++++++#++++++++++++:+:+:+::::::::::.:...:..
+             +:+++++:+++:+++:+:+:+:+:+:+::::::::.:.:.:.:.... . .
+           :+:+++++++++++++++++++:+:+:+:+:+::::::::::.:.:.... . .   .
+    :++:++:::+:+++:+++:++#:+:+:+:+:+:+::::::::::::.:::........ . .
+  +:++:+   :++#++++++++++++++++:+:+:+:+:+::::::::::.:.:.:........ .
+   ++:+   :+:+++:+:+:+:+++:+:+:+::::::::::::.:.:.:.:.:.... . . .   .
+    :++:+ +:+:+:+:+:+:+:+:+:+:+:+:+::::::::::.:.:.:.:::...... . . .        .
+       ++::::+:+:+:+:+:+++:::+::::::::::::.:.:.:.:...:.... . .   .
+          ::+:+:+:+:+:+:+:+:+:+:+::::::::::.:.:.:.:.::..... . . . . :++
+          .:::::::::::::::::::::::::.:.:.:.:........ . . . .   .   . +:++:
+          ::::+:::+:::+:+::::::::::::.:.:.:.:.:........ . . . ... .    +:++
+           :.:::::::::::::.:+:++:+.:.:.:.:........ . . . .   . . .    +:++:+
+           .:::::::::::::::::::.:::.::++:++:++..... : . . . . . . +:++:++:
+            ...:.:.:.:.:.:.:.:.:............ . . . .++:++:++:++:++:
+             .:.:.:.:.:.:.:.:.:.:.:.......... . . . . . . . ... .
+              ...:...:................ . . . .   . . .   .  ..
+  .             ..:.:...:.............. . . . . . . . . . ...
+                 . . ... ... . . . . . .   .   .   .   .   .
+                    . ... ... . . . . . . . . . . . . . . .
+                     .   .   .   .   .   .   .   .   .
+         .              . . . ... . . . . . . . . . .
+                               .   .   .   .   .        .
+
+
+                .
+                                                               .
+</pre>
+      <div class="art-caption"><span>LOCAL PROCESSING</span><span>NOTHING UPLOADED</span></div>
+    </div>
   </section>
+  <div class="assurances"><span>No uploads</span><span>No accounts</span><span>No saved email data</span><span class="assurance-end">OPEN SOURCE / BROWSER ONLY</span></div>
 
   <section class="workspace" aria-labelledby="import-title">
     <div class="import-panel">
-      <div class="section-top"><div><p class="eyebrow">START WITH YOUR MAILBOX</p><h2 id="import-title">A private look at your email</h2></div><span class="pill">Browser only</span></div>
+      <div class="section-top"><div><p class="eyebrow">THE LOCAL ANALYZER</p><h2 id="import-title" tabindex="-1">Bring your mailbox.</h2></div><span class="pill">LOCAL ONLY</span></div>
       <div id="drop-zone" class="drop-zone">
-        <div class="file-icon" aria-hidden="true">▤</div>
-        <h3>Bring your mailbox export</h3>
-        <p>Choose an mbox file, or drop one here.<br>It stays on your computer.</p>
-        <label class="button primary file-button" for="mailbox">Choose mbox file<input id="mailbox" type="file" accept=".mbox,.mbx,application/mbox" aria-describedby="file-help"></label>
-        <p id="file-help" class="small">Standard mbox / mboxrd · one file at a time</p>
-        <details class="import-help"><summary>Export formats and limits</summary><p>Choose an uncompressed mbox export from your provider or desktop mail app. ZIP, PST, EML and mboxcl are not supported. Up to 100,000 messages, 256 KiB per header and 32 MiB of headers. For larger mailboxes, export a folder or date range.</p></details>
+        <pre class="file-icon" aria-hidden="true">+----------------+
+| \            / |
+|   \________/   |
+|   /        \   |
++----------------+</pre>
+        <h3>Drop your mbox here</h3>
+        <p>A mailbox file. A little clarity.<br>Nothing leaves this browser.</p>
+        <label class="button primary file-button" for="mailbox">Choose mbox file<input id="mailbox" type="file" aria-describedby="file-help"></label>
+        <p id="file-help" class="small">One mbox file at a time · files without an extension work too</p>
+        <details class="import-help"><summary>Supported formats and limits</summary><p>Choose an uncompressed mbox export from your provider or desktop mail app. ZIP, PST, EML and mboxcl are not supported. Up to 100,000 messages, 256 KiB per header and 32 MiB of headers. For larger mailboxes, export a folder or date range.</p></details>
       </div>
       <div id="selection" class="selection" hidden><span id="file-info"></span><button id="remove" class="text-button" type="button">Remove file</button></div>
       <label class="field-label" for="owners">Your email addresses <span>(optional)</span></label>
@@ -46,13 +95,61 @@
       <p id="error" role="alert" class="error" hidden></p>
       <noscript><p class="error">JavaScript is needed to analyze your file locally. No analysis is performed on a server.</p></noscript>
     </div>
-    <aside class="privacy-panel">
-      <div class="privacy-symbol" aria-hidden="true">◎</div>
-      <h2>Your mailbox.<br> Your device.</h2>
-      <p>Your browser does the work. We receive none of your email data.</p>
-      <ul><li>Only address headers enter the analysis.</li><li>No live domain lookups or tracking.</li><li>Clear your session at any time.</li></ul>
-      <a href="#privacy">Read the privacy details</a>
-      <div class="privacy-bottom">OPEN SOURCE · LOCAL PROCESSING</div>
+    <aside id="export-guide" class="export-guide" aria-labelledby="export-title">
+      <p class="eyebrow">BEFORE YOU START</p>
+      <h2 id="export-title">No mbox yet?</h2>
+      <p class="guide-intro">An mbox is a file containing your email. Here’s how to get one.</p>
+      <div class="export-options">
+        <details name="export-provider" id="gmail-guide" open>
+          <summary><span class="provider-icon" aria-hidden="true">G</span><span>Gmail<span class="summary-note">Google Takeout</span></span></summary>
+          <div class="guide-body">
+            <ol>
+              <li>Open <a href="https://takeout.google.com/" target="_blank" rel="noopener noreferrer">Google Takeout</a>. Choose <strong>Deselect all</strong>, then select <strong>Mail</strong> only.</li>
+              <li>Use <strong>All Mail data included</strong> to choose labels if you want a smaller export.</li>
+              <li>Choose <strong>Next step</strong>, a download link by email, <strong>Export once</strong>, and <strong>.zip</strong>. Select <strong>Create export</strong>.</li>
+              <li>When Google emails you, download and unzip the archive. In <code>Takeout/Mail</code>, choose the <code>.mbox</code> file here.</li>
+            </ol>
+            <p class="guide-note">Exports can take hours or days. Import the extracted mbox, not the ZIP.</p>
+            <a class="source-link" href="https://support.google.com/accounts/answer/3024190?hl=en" target="_blank" rel="noopener noreferrer">Google’s export guide</a>
+          </div>
+        </details>
+        <details name="export-provider" id="apple-guide">
+          <summary><span class="provider-icon" aria-hidden="true">M</span><span>Apple Mail<span class="summary-note">On your Mac</span></span></summary>
+          <div class="guide-body">
+            <ol>
+              <li>In Mail, let your messages finish downloading. Select a mailbox in the sidebar.</li>
+              <li>Choose <strong>Mailbox → Export Mailbox</strong> and save it to a folder on your Mac.</li>
+              <li>In Finder, open the exported <code>.mbox</code> folder. If it appears as a package, Control-click it and choose <strong>Show Package Contents</strong>.</li>
+              <li>Drag the file named <code>mbox</code> from inside that folder into the import area. It may have no file extension.</li>
+            </ol>
+            <p class="guide-note">Choose the inner file, not the whole folder. Export Sent too if you want outgoing mail in a separate report.</p>
+            <a class="source-link" href="https://support.apple.com/en-us/guide/mail/mlhlp1030/mac" target="_blank" rel="noopener noreferrer">Apple’s export guide</a>
+          </div>
+        </details>
+        <details name="export-provider" id="thunderbird-guide">
+          <summary><span class="provider-icon" aria-hidden="true">T</span><span>Thunderbird<span class="summary-note">Local mailbox files</span></span></summary>
+          <div class="guide-body">
+            <ol>
+              <li>Let your account fully sync. Open <strong>Help → Troubleshooting Information</strong>.</li>
+              <li>Beside <strong>Profile Folder</strong>, choose <strong>Open Folder</strong> or <strong>Show in Finder</strong>. Then quit Thunderbird.</li>
+              <li>For accounts using mbox storage, open <code>Mail</code> or <code>ImapMail</code>, then the account’s folder. Copy the file named <code>Inbox</code>, <code>INBOX</code>, or <code>Sent</code> to a separate folder.</li>
+              <li>Drag that copy here. Use the file without an extension, not its <code>.msf</code> index.</li>
+            </ol>
+            <p class="guide-note">Thunderbird’s Export tool creates a profile ZIP, not an mbox. Accounts using Maildir storage need a local export to mbox first.</p>
+            <a class="source-link" href="https://support.mozilla.org/en-US/kb/profiles-where-thunderbird-stores-user-data" target="_blank" rel="noopener noreferrer">Find your Thunderbird profile</a>
+          </div>
+        </details>
+        <details name="export-provider" id="outlook-guide">
+          <summary><span class="provider-icon" aria-hidden="true">O</span><span>Outlook / other providers<span class="summary-note">Use a desktop mail app</span></span></summary>
+          <div class="guide-body">
+            <p>Outlook exports such as <code>.pst</code> and <code>.olm</code> aren’t mbox files, so they won’t work here. Renaming the extension won’t convert them.</p>
+            <p>If your account supports syncing to Apple Mail or Thunderbird, add it there, download your messages, and follow the instructions above.</p>
+            <p class="guide-note">Keep any conversion local. You don’t need to upload your mailbox to a conversion website.</p>
+            <a class="source-link" href="https://support.microsoft.com/en-us/outlook/export-your-outlook-com-mailbox" target="_blank" rel="noopener noreferrer">Microsoft’s export formats</a>
+          </div>
+        </details>
+      </div>
+      <p class="export-footer">Your export stays on your device. ChatControl never signs in to your email account.</p>
     </aside>
   </section>
 
@@ -72,9 +169,9 @@
     <p id="dataset-note" class="small"></p>
   </section>
 
-  <section id="how-it-works" class="explainer" aria-labelledby="how-title"><div><p class="eyebrow">SIMPLE BY DESIGN</p><h2 id="how-title">Understand the destination.<br>Keep the conversation private.</h2></div><div class="explanation"><h3>Export, choose, understand.</h3><p>Export a mailbox as mbox from your email provider or desktop mail app. Choose it here and, optionally, enter your own addresses. The report groups your correspondents using a bundled provider dataset.</p><p>Custom domains that the dataset doesn’t recognize stay unknown. There are no DNS requests, mailbox sign-ins, or remote analysis.</p></div></section>
-  <section id="privacy" class="privacy-details" aria-labelledby="privacy-title"><p class="eyebrow">THE PRIVACY DETAILS</p><h2 id="privacy-title">No upload. No saved mailbox data.</h2><div class="privacy-grid"><div><h3>What is processed</h3><p>The file is read in chunks to find message boundaries. Only From, To, Cc and Bcc addresses are used for analysis. Body and attachment bytes are passed over, then discarded; subjects are not included.</p></div><div><h3>What is kept</h3><p>Temporary data in this tab’s memory only. No email data is written to cookies, browser storage, a database, or our servers. Clear everything, reload, or leave the page to reset the session.</p></div><div><h3>What this promise covers</h3><p>Your original export stays where you saved it. The host may log ordinary page visits, but receives no mailbox data. Browser and operating-system memory handling is outside the app’s control.</p></div><div><h3>What the report can tell you</h3><p>Provider claims are a dated snapshot, not proof of scanning a particular message. Bcc may be missing from received mail. This version supports standard mboxo/mboxrd, not Content-Length-based mboxcl exports.</p></div></div></section>
+  <section id="how-it-works" class="explainer" aria-labelledby="how-title"><div><p class="eyebrow">FOLLOW THE INFRASTRUCTURE</p><h2 id="how-title">Your privacy has<br>more than one inbox.</h2></div><div class="explanation"><h3>Your provider is only part of the picture.</h3><p>When you email someone, their provider handles the message too. This tool reads the address headers in your export and shows which providers are involved. It doesn’t read your conversations into the report.</p><p>Custom domains that the dataset doesn’t recognize stay unknown. There are no DNS requests, mailbox sign-ins, or remote analysis.</p></div></section>
+  <section id="privacy" class="privacy-details" aria-labelledby="privacy-title"><p class="eyebrow">PRIVACY, WITHOUT THE FINE PRINT</p><h2 id="privacy-title">No upload. No saved mailbox data.</h2><div class="privacy-grid"><div><h3>What is processed</h3><p>The file is read in chunks to find message boundaries. Only From, To, Cc and Bcc addresses are used for analysis. Body and attachment bytes are passed over, then discarded; subjects are not included.</p></div><div><h3>What is kept</h3><p>Temporary data in this tab’s memory only. No email data is written to cookies, browser storage, a database, or our servers. Clear everything, reload, or leave the page to reset the session.</p></div><div><h3>What this promise covers</h3><p>Your original export stays where you saved it. The host may log ordinary page visits, but receives no mailbox data. Browser and operating-system memory handling is outside the app’s control.</p></div><div><h3>What the report can tell you</h3><p>Provider claims are a dated snapshot, not proof of scanning a particular message. Bcc may be missing from received mail. This version supports standard mboxo/mboxrd, not Content-Length-based mboxcl exports.</p></div></div></section>
 </main>
-<footer><span class="brand">chatcontrol</span><p>A clearer picture. A smaller data footprint.</p><a href="https://github.com/asierbayon/chatcontrol" rel="noopener noreferrer" target="_blank">Inspect the code</a></footer>
+<footer><span class="brand">chatcontrol</span><p>OPEN SOURCE. CLOSED TO YOUR DATA.</p><a href="https://github.com/asierbayon/chatcontrol" rel="noopener noreferrer" target="_blank">Inspect the code</a></footer>
 </body>
 </html>
