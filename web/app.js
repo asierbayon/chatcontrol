@@ -1,4 +1,5 @@
 import { initMailSculpture } from './hero.js';
+import { initSectionReveals } from './presentation.js';
 
 const $ = id => document.getElementById(id);
 let file = null, report = null, worker = null, workerURL = null, generation = 0, isDemo = false;
@@ -177,3 +178,4 @@ $('demo').addEventListener('click', () => {
 
 // Decorative rendering must never prevent mailbox controls from initializing.
 initMailSculpture();
+initSectionReveals();
