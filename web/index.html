@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src blob:; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Understand which email providers your correspondence reaches. Analyze a local mailbox export in your browser, without uploading or saving your email data.">
+  <title>ChatControl — your email, in perspective</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="ChatControl home"><span class="brand-mark" aria-hidden="true">c</span>chatcontrol<span class="brand-label">EXPOSURE</span></a>
+  <nav aria-label="Main"><a href="#how-it-works">How it works</a><a href="#privacy">Privacy</a><a href="https://github.com/asierbayon/chatcontrol" target="_blank" rel="noopener noreferrer">Source code</a></nav>
+</header>
+<main id="main">
+  <section class="intro" aria-labelledby="title">
+    <div class="eyebrow"><span aria-hidden="true">◈</span> A LITTLE CLARITY FOR YOUR INBOX</div>
+    <h1 id="title">Your email goes places.<br><span>Know where.</span></h1>
+    <p class="lead">See how much of your correspondence reaches providers that document voluntary scanning for child sexual abuse material (CSAM). All on your device.</p>
+    <div class="assurances"><span>No uploads</span><span>No accounts</span><span>No saved email data</span></div>
+  </section>
+
+  <section class="workspace" aria-labelledby="import-title">
+    <div class="import-panel">
+      <div class="section-top"><div><p class="eyebrow">START WITH YOUR MAILBOX</p><h2 id="import-title">A private look at your email</h2></div><span class="pill">Browser only</span></div>
+      <div id="drop-zone" class="drop-zone">
+        <div class="file-icon" aria-hidden="true">▤</div>
+        <h3>Bring your mailbox export</h3>
+        <p>Choose an mbox file, or drop one here.<br>It stays on your computer.</p>
+        <label class="button primary file-button" for="mailbox">Choose mbox file<input id="mailbox" type="file" accept=".mbox,.mbx,application/mbox" aria-describedby="file-help"></label>
+        <p id="file-help" class="small">Standard mbox / mboxrd · one file at a time</p>
+      </div>
+      <div id="selection" class="selection" hidden><span id="file-info"></span><button id="remove" class="text-button" type="button">Remove file</button></div>
+      <label class="field-label" for="owners">Your email addresses <span>(optional)</span></label>
+      <input id="owners" class="text-input" type="text" placeholder="you@example.com, another@example.com" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="owner-help">
+      <p id="owner-help" class="small">Separate aliases with commas. Leave blank for a suggestion; check it before interpreting the report.</p>
+      <div class="actions"><button id="analyze" class="button primary" type="button" disabled>Analyze locally</button><button id="clear" class="button secondary" type="button">Clear everything</button><button id="demo" class="text-button" type="button">Try a sample</button></div>
+      <div id="progress-area" hidden><progress id="progress" max="100" value="0" aria-label="Mailbox processing progress"></progress></div>
+      <p id="status" role="status" aria-live="polite" class="status">Ready when you are. Nothing is uploaded.</p>
+      <p id="error" role="alert" class="error" hidden></p>
+      <noscript><p class="error">JavaScript is needed to analyze your file locally. No analysis is performed on a server.</p></noscript>
+    </div>
+    <aside class="privacy-panel">
+      <div class="privacy-symbol" aria-hidden="true">◎</div>
+      <h2>Your mailbox.<br>Your device.</h2>
+      <p>Your browser does the work. We receive none of your email data.</p>
+      <ul><li>Only address headers enter the analysis.</li><li>No live domain lookups or tracking.</li><li>Clear your session at any time.</li></ul>
+      <a href="#privacy">Read the privacy details</a>
+      <div class="privacy-bottom">OPEN SOURCE · LOCAL PROCESSING</div>
+    </aside>
+  </section>
+
+  <section id="results" class="results" aria-labelledby="results-title" hidden>
+    <div class="section-top"><div><p class="eyebrow" id="report-label">YOUR LOCAL REPORT</p><h2 id="results-title" tabindex="-1">Where your correspondence lands</h2></div></div>
+    <p id="identity-note" class="notice"></p>
+    <p id="parse-warning" class="notice" hidden></p>
+    <div class="stats">
+      <article class="stat"><span>Messages analyzed</span><strong id="message-count"></strong><p id="contact-count"></p></article>
+      <article class="stat emphasis"><span>At documented scanning providers</span><strong id="exposed-percent"></strong><p id="exposed-count"></p></article>
+      <article class="stat"><span>Unknown status, without known exposure</span><strong id="unknown-count"></strong><p>These messages are not counted as exposed.</p></article>
+    </div>
+    <p class="report-caveat">This measures the providers of your correspondents, excluding your own addresses, and their documented voluntary CSAM scanning. It does not establish that any particular message was scanned. Unknown does not mean safe.</p>
+    <div class="report-card"><h3>Providers in your correspondence</h3><p class="small">Volume counts one contact on one message. A message with several contacts can appear more than once.</p><div id="provider-list"></div></div>
+    <div class="report-card"><div class="section-top"><h3>Most frequent contacts</h3><label class="toggle"><input type="checkbox" id="show-addresses"> Show full addresses</label></div><p id="contacts-note" class="small"></p><div class="table-wrap" tabindex="0" role="region" aria-label="Contact table"><table><thead><tr><th scope="col">Address</th><th scope="col">Provider</th><th scope="col">Messages</th><th scope="col">Scanning status</th></tr></thead><tbody id="contact-rows"></tbody></table></div></div>
+    <p id="impact" class="notice"></p>
+    <p id="dataset-note" class="small"></p>
+  </section>
+
+  <section id="how-it-works" class="explainer" aria-labelledby="how-title"><div><p class="eyebrow">SIMPLE BY DESIGN</p><h2 id="how-title">Understand the destination.<br>Keep the conversation private.</h2></div><div class="explanation"><h3>Export, choose, understand.</h3><p>Export a mailbox as mbox from your email provider or desktop mail app. Choose it here and, optionally, enter your own addresses. The report groups your correspondents using a bundled provider dataset.</p><p>Custom domains that the dataset doesn’t recognize stay unknown. There are no DNS requests, mailbox sign-ins, or remote analysis.</p></div></section>
+  <section id="privacy" class="privacy-details" aria-labelledby="privacy-title"><p class="eyebrow">THE PRIVACY DETAILS</p><h2 id="privacy-title">No upload. No saved mailbox data.</h2><div class="privacy-grid"><div><h3>What is processed</h3><p>The file is read in chunks to find message boundaries. Only From, To, Cc and Bcc addresses are used for analysis. Body and attachment bytes are passed over, then discarded; subjects are not included.</p></div><div><h3>What is kept</h3><p>Temporary data in this tab’s memory only. No email data is written to cookies, browser storage, a database, or our servers. Clear everything, reload, or leave the page to reset the session.</p></div><div><h3>What this promise covers</h3><p>Your original export stays where you saved it. The host may log ordinary page visits, but receives no mailbox data. Browser and operating-system memory handling is outside the app’s control.</p></div><div><h3>What the report can tell you</h3><p>Provider claims are a dated snapshot, not proof of scanning a particular message. Bcc may be missing from received mail. This version supports standard mboxo/mboxrd, not Content-Length-based mboxcl exports.</p></div></div></section>
+</main>
+<footer><span class="brand">chatcontrol</span><p>A clearer picture. A smaller data footprint.</p><a href="https://github.com/asierbayon/chatcontrol" rel="noopener noreferrer" target="_blank">Inspect the code</a></footer>
+</body>
+</html>
