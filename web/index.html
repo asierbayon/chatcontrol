@@ -25,47 +25,14 @@
       <p class="lead">Your inbox is only half the story. See which providers your contacts use, without uploading your email.</p>
       <div class="hero-actions"><a class="button primary" href="#import-title">Analyze your mailbox</a><a class="quiet-link" href="#export-guide">First, get an mbox</a></div>
     </div>
-    <div class="signal-art" aria-hidden="true">
-      <div class="art-heading"><span>[ BEYOND YOUR INBOX ]</span><span>+</span></div>
-      <pre class="ascii-network">
-                                                      PROVIDER EXAMPLES
-
-
-                                                      +-------------------+
-                                                      |                   |
-                                                      |  [G] GMAIL        |
-                                             +-----&gt;--|                   |
-                                             |        |   mail provider   |
-           YOUR MAILBOX                      |        |                   |
-                                             |        +-------------------+
-                                             |
-  +-------------------------------+          |
-  |\                             /|          |
-  |   \                       /   |          |
-  |      \                 /      |          |        +-------------------+
-  |         \           /         |.:.:      |        |                   |
-  |            \     /            |:.:.      |        |  [O] OUTLOOK      |
-  |               /               |-----&lt; &gt;--+-----&gt;--|                   |
-  |         /           \         |:.:.      |        |   mail provider   |
-  |      /                 \      |.:.:      |        |                   |
-  |  ./  .   .   .   .   .   .\  .|:.:.      |        +-------------------+
-  |/  .   .   .   .   .   .   .  \|.:.:      |
-  +-------------------------------+:.:.      |
-     .:.:.:.:.:.:.:.:.:.:.:.:.:.:.:.:.:      |
-     :.:.:.:.:.:.:.:.:.:.:.:.:.:.:.:.:.      |
-     .:.:.:.:.:.:.:.:.:.:.:.:.:.:.:.:.:      |        +-------------------+
-                                             |        |                   |
-                                             |        |  [?] OTHER        |
-         you@example.com                     +-----&gt;--|                   |
-                                                      |   mail provider   |
-                                                      |                   |
-                                                      +-------------------+
-
-       ONE CONVERSATION. DIFFERENT PROVIDERS.
-
-
-</pre>
-      <div class="art-caption"><span>YOUR MAIL</span><span>THEIR PROVIDERS</span></div>
+    <div class="signal-art">
+      <div class="art-heading"><span>001 / THE OTHER SIDE OF SEND</span><span aria-hidden="true">↗</span></div>
+      <div class="ascii-stage" aria-hidden="true">
+        <canvas id="mail-sculpture" width="960" height="880"></canvas>
+        <span class="art-coordinate coordinate-top">MAIL / IN TRANSIT</span>
+        <span class="art-coordinate coordinate-bottom">ASCII STUDY — 01</span>
+      </div>
+      <div class="art-caption"><span>A CONVERSATION HAS TWO ENDS.</span><button id="motion-toggle" type="button" hidden>Pause animation</button></div>
     </div>
   </section>
   <div class="assurances"><span>No uploads</span><span>No accounts</span><span>No saved email data</span><span class="assurance-end">OPEN SOURCE / BROWSER ONLY</span></div>

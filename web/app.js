@@ -1,3 +1,5 @@
+import { initMailSculpture } from './hero.js';
+
 const $ = id => document.getElementById(id);
 let file = null, report = null, worker = null, workerURL = null, generation = 0, isDemo = false;
 const errors = {
@@ -172,3 +174,6 @@ $('demo').addEventListener('click', () => {
   selectFile(new File([sample], 'sample.mbox', { type: 'application/mbox' }), true);
   $('owners').value = 'you@proton.me'; analyzeFile();
 });
+
+// Decorative rendering must never prevent mailbox controls from initializing.
+initMailSculpture();
