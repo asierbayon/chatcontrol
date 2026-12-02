@@ -1,4 +1,54 @@
-# chatcontrol-exposure
+# ChatControl Exposure
+
+**[Open the browser app](https://asierbayon.github.io/chatcontrol/)** — analyze a local mbox export without uploading or saving email data. The Python command-line tool remains available below.
+
+## Browser app
+
+Choose an uncompressed `.mbox` export, optionally enter your own email addresses (including aliases), and select **Analyze locally**. A fictional sample is available without importing a file. Standard mboxo and mboxrd exports are supported; Content-Length-based mboxcl, ZIP, PST, and live IMAP connections are not.
+
+The app runs entirely in the browser:
+
+- No mailbox uploads, live DNS queries, analytics, accounts, or backend API.
+- No email data in cookies, localStorage, sessionStorage, IndexedDB, Cache Storage, service workers, or URLs.
+- Only From, To, Cc, and Bcc addresses enter the analysis. The importer passes over body/attachment bytes to locate message boundaries; it does not analyze their content or retain them in the report. Subjects and dates are discarded.
+- The provider claims and domain map are bundled from the canonical CLI dataset at build time. Unrecognized domains stay unknown.
+- Results and the selected file reference exist only in tab memory. **Clear everything**, reload, or leaving the page releases the app’s references, including on history navigation. This is not a guarantee of forensic memory erasure by the browser or operating system.
+- The original export remains on your device. GitHub Pages may log ordinary page visits, but receives no mailbox data. Evidence sources open only after an explicit click.
+
+Review the suggested owner before interpreting a report. Unlike the CLI’s sender-frequency tiebreak, the browser leaves tied owner candidates unresolved. Malformed or ambiguous address headers can trigger an incomplete-report warning; missing senders have undetermined direction; messages with unknown correspondents are not treated as safe. Identified owner addresses are excluded from correspondent counts; self-mail still contributes to the total message count. Provider volume is **contact-message volume**, so a message with multiple contacts can count more than once in that table.
+
+The importer processes a file in chunks inside a disposable worker. Limits are 100,000 messages, 256 KiB per message header, and 32 MiB of header bytes per import. For larger mailboxes, export a folder or date range. There is no fixed file-size limit: bodies and attachments are streamed past. The contact table shows the top 100 contacts; aggregate counts include all contacts.
+
+### Run the browser app locally
+
+Node.js 24 and Python 3 (for the preview server):
+
+```bash
+npm ci
+npm test
+npm run build
+npm run preview
+```
+
+Open `http://127.0.0.1:4173`. After the assets load, imports work offline. Opening `index.html` directly from the filesystem is not supported.
+
+```bash
+# Local browser checks use installed Google Chrome.
+npm run test:browser
+# CI uses Playwright Chromium instead.
+CI=1 npx playwright install chromium
+CI=1 npm run test:browser
+```
+
+The browser tests cover fixture counts, offline imports, zero analysis-time HTTP requests, empty browser storage, no mailbox data in console output, owner correction, error recovery, cancellation, reset/history lifecycle, mobile overflow, and enforced network blocking in both the page and worker.
+
+### Production deployment
+
+[GitHub Pages](https://asierbayon.github.io/chatcontrol/) serves only the generated `dist/` assets. The **Browser app** workflow tests and builds each push to `main`, then deploys only after those checks pass. Pull requests run the same checks without deploying. Revert a bad commit on `main` to rebuild and redeploy the previous behavior. The existing Python CI runs separately.
+
+The worker source and provider data are embedded in `app.js` at build time. A static Blob worker inherits the document’s Content Security Policy (`connect-src 'none'`). User input is passed through messages, never interpolated into executable code. Evidence buttons contain only canonical dataset links; no provider-specific URLs are exposed for speculative browser prefetching.
+
+## Python command-line tool
 
 A local, offline-first command line tool that shows how much of a person's real email correspondence is addressed to providers that document voluntary scanning for child sexual abuse material.
 

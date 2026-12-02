@@ -21,7 +21,7 @@
   <section class="intro" aria-labelledby="title">
     <div class="eyebrow"><span aria-hidden="true">◈</span> A LITTLE CLARITY FOR YOUR INBOX</div>
     <h1 id="title">Your email goes places.<br><span>Know where.</span></h1>
-    <p class="lead">See how much of your correspondence reaches providers that document voluntary scanning for child sexual abuse material (CSAM). All on your device.</p>
+    <p class="lead">Your inbox is only half the story. See which providers your contacts use, without uploading your email.</p>
     <div class="assurances"><span>No uploads</span><span>No accounts</span><span>No saved email data</span></div>
   </section>
 
@@ -34,6 +34,7 @@
         <p>Choose an mbox file, or drop one here.<br>It stays on your computer.</p>
         <label class="button primary file-button" for="mailbox">Choose mbox file<input id="mailbox" type="file" accept=".mbox,.mbx,application/mbox" aria-describedby="file-help"></label>
         <p id="file-help" class="small">Standard mbox / mboxrd · one file at a time</p>
+        <details class="import-help"><summary>Export formats and limits</summary><p>Choose an uncompressed mbox export from your provider or desktop mail app. ZIP, PST, EML and mboxcl are not supported. Up to 100,000 messages, 256 KiB per header and 32 MiB of headers. For larger mailboxes, export a folder or date range.</p></details>
       </div>
       <div id="selection" class="selection" hidden><span id="file-info"></span><button id="remove" class="text-button" type="button">Remove file</button></div>
       <label class="field-label" for="owners">Your email addresses <span>(optional)</span></label>
@@ -47,7 +48,7 @@
     </div>
     <aside class="privacy-panel">
       <div class="privacy-symbol" aria-hidden="true">◎</div>
-      <h2>Your mailbox.<br>Your device.</h2>
+      <h2>Your mailbox.<br> Your device.</h2>
       <p>Your browser does the work. We receive none of your email data.</p>
       <ul><li>Only address headers enter the analysis.</li><li>No live domain lookups or tracking.</li><li>Clear your session at any time.</li></ul>
       <a href="#privacy">Read the privacy details</a>
@@ -61,10 +62,10 @@
     <p id="parse-warning" class="notice" hidden></p>
     <div class="stats">
       <article class="stat"><span>Messages analyzed</span><strong id="message-count"></strong><p id="contact-count"></p></article>
-      <article class="stat emphasis"><span>At documented scanning providers</span><strong id="exposed-percent"></strong><p id="exposed-count"></p></article>
-      <article class="stat"><span>Unknown status, without known exposure</span><strong id="unknown-count"></strong><p>These messages are not counted as exposed.</p></article>
+      <article class="stat emphasis"><span>Messages involving scanning providers</span><strong id="exposed-percent"></strong><p id="exposed-count"></p></article>
+      <article class="stat"><span>Messages with unknown scanning status</span><strong id="unknown-count"></strong><p>These messages are not counted as exposed.</p></article>
     </div>
-    <p class="report-caveat">This measures the providers of your correspondents, excluding your own addresses, and their documented voluntary CSAM scanning. It does not establish that any particular message was scanned. Unknown does not mean safe.</p>
+    <p class="report-caveat">“Scanning” means a provider says it voluntarily scans for child sexual abuse material (CSAM). The count includes messages you send or receive involving a contact at one of those providers. It cannot establish whether a particular message was scanned. Unknown does not mean safe.</p>
     <div class="report-card"><h3>Providers in your correspondence</h3><p class="small">Volume counts one contact on one message. A message with several contacts can appear more than once.</p><div id="provider-list"></div></div>
     <div class="report-card"><div class="section-top"><h3>Most frequent contacts</h3><label class="toggle"><input type="checkbox" id="show-addresses"> Show full addresses</label></div><p id="contacts-note" class="small"></p><div class="table-wrap" tabindex="0" role="region" aria-label="Contact table"><table><thead><tr><th scope="col">Address</th><th scope="col">Provider</th><th scope="col">Messages</th><th scope="col">Scanning status</th></tr></thead><tbody id="contact-rows"></tbody></table></div></div>
     <p id="impact" class="notice"></p>
