@@ -46,6 +46,8 @@ The browser tests cover fixture counts, offline imports, zero analysis-time HTTP
 
 [GitHub Pages](https://asierbayon.github.io/chatcontrol/) serves only the generated `dist/` assets. The **Browser app** workflow tests and builds each push to `main`, then deploys only after those checks pass. Pull requests run the same checks without deploying. Revert a bad commit on `main` to rebuild and redeploy the previous behavior. The existing Python CI runs separately.
 
+For Vercel, import the repository with its root directory unchanged. The tracked `vercel.json` explicitly selects the **Other** framework preset, installs with `npm ci`, builds with `npm run build`, and publishes `dist/`. This prevents the Python CLI’s `pyproject.toml` from being detected as a Python web backend. No Python entrypoint or server function is needed.
+
 The worker source and provider data are embedded in `app.js` at build time. A static Blob worker inherits the document’s Content Security Policy (`connect-src 'none'`). User input is passed through messages, never interpolated into executable code. Evidence buttons contain only canonical dataset links; no provider-specific URLs are exposed for speculative browser prefetching.
 
 ## Python command-line tool
